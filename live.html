@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live class · Future Proof Model Masterclass</title><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="fpl-emblem-128.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#071525">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#071525;--royal:#17416a;--gold:#e8b63f;--gold2:#a87924;--cream:#f5f1e8;--ink:#e7edf3;--mute:#9fb0c3;--wa:#25d366}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 "DM Sans","Segoe UI",system-ui,sans-serif;background:var(--navy);color:var(--ink);min-height:100vh}
+h1,h2,h3,.btn,.cd b{font-family:Manrope,"Segoe UI",sans-serif}
+.band{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid rgba(232,182,63,.25)}
+.band img{width:42px;height:42px;border-radius:9px}
+.band b{display:block;color:#fff;font-size:15px;letter-spacing:.3px}
+.band span{font-size:12.5px;color:var(--mute)}
+.live{margin-left:auto;font-size:12px;font-weight:700;letter-spacing:1px;color:#fff;background:#c0392b;border-radius:6px;padding:4px 9px;display:none}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 40px}
+h1{color:#fff;font-size:24px;line-height:1.25;margin:4px 0 12px}
+h1 span{color:var(--gold)}
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:900px){.grid{grid-template-columns:1.9fr 1fr}}
+.player{aspect-ratio:16/9;border-radius:14px;background:#050f1c;border:1px solid rgba(232,182,63,.3);overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px}
+.player iframe{width:100%;height:100%;border:0;display:block}
+.player.on{padding:0}
+.wait h2{color:#fff;margin:0 0 6px;font-size:20px}
+.wait p{margin:0 0 12px;color:var(--mute)}
+.cd{display:flex;gap:8px;justify-content:center}
+.cd div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:8px 10px;min-width:58px}
+.cd b{display:block;font-size:22px;color:#fff}
+.cd span{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:1px}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(232,182,63,.3);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h2{margin:0 0 6px;font-size:17px;color:#fff}
+.card p{margin:0 0 10px;font-size:14px;color:var(--mute)}
+input,textarea{width:100%;font:inherit;font-size:15px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:#0c1f35;color:#fff;padding:10px 12px;margin-bottom:8px}
+textarea{min-height:90px;resize:vertical}
+.btn{display:block;width:100%;border:0;border-radius:10px;background:var(--gold);color:#071525;font-weight:800;font-size:16px;padding:12px;cursor:pointer;text-align:center;text-decoration:none}
+.btn:disabled{opacity:.6}
+.msg{font-size:13.5px;margin-top:6px;min-height:1em}
+.wa{display:block;text-align:center;background:var(--wa);color:#0b2e17;font-weight:800;border-radius:10px;padding:11px;text-decoration:none}
+.offer{display:none;border:2px solid var(--gold);background:linear-gradient(180deg,rgba(232,182,63,.16),rgba(232,182,63,.04))}
+.offer h2{color:var(--gold);font-size:20px}
+.note{font-size:12.5px;color:var(--mute);margin-top:10px}
+footer{color:var(--mute);font-size:12.5px;text-align:center;margin-top:24px}
+footer a{color:var(--gold);text-decoration:none;margin:0 6px}
+</style>
+</head>
+<body>
+<div class="band"><img src="fpl-emblem.png" alt="FPL emblem"><div><b>FPL FAMILY NETWORK</b><span>Future Proofing Lifestyle</span></div><div class="live" id="livebadge">● LIVE</div></div>
+<div class="wrap">
+  <h1>Future Proof Model Masterclass <span>· live with Omjai Venkat</span></h1>
+  <div class="grid">
+    <div>
+      <div class="player" id="player">
+        <div class="wait">
+          <h2 id="waitT">The class starts soon</h2>
+          <p id="waitP">Saturday, 19 December · 7:00 PM IST. Keep this page open: the class appears here by itself.</p>
+          <div class="cd" id="cd"><div><b id="h">0</b><span>hours</span></div><div><b id="m">0</b><span>mins</span></div><div><b id="s">0</b><span>secs</span></div></div>
+        </div>
+      </div>
+      <p class="note">Keep a pen and paper ready. Tip: if the video doesn't play, tap it once, or refresh the page.</p>
+    </div>
+    <div>
+      <div class="card offer" id="offer">
+        <h2 id="offerT">Tonight's special offer</h2>
+        <p id="offerP">Available only during tonight's class.</p>
+        <a class="btn" id="offerBtn" href="#" target="_blank" rel="noopener">Join now →</a>
+      </div>
+      <div class="card">
+        <h2>Ask Omjai a question</h2>
+        <p>Your question goes only to Omjai. Answers come live in the class.</p>
+        <form id="qf">
+          <input id="qn" name="name" placeholder="Your name" maxlength="60" required>
+          <input id="qe" name="email" type="email" placeholder="Email (optional)" maxlength="100">
+          <textarea id="qq" name="q" placeholder="Type your question" maxlength="1000" required></textarea>
+          <input name="company" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+          <button class="btn" id="qb" type="submit">Send question</button>
+          <div class="msg" id="qmsg"></div>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Class WhatsApp group</h2>
+        <p>The worksheet and announcements come here.</p>
+        <a class="wa" id="wa" href="#" target="_blank" rel="noopener">Join the WhatsApp group →</a>
+      </div>
+    </div>
+  </div>
+  <footer>Education, not advice: nothing in this class is investment, tax or legal advice, and no income is promised.<br>© <span id="yr">2026</span> FPL Family Network · Omjai Venkat · <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></footer>
+</div>
+<script>
+/* ===== SETTINGS (live values come from live.json, checked every 30 seconds) ===== */
+var EVENT_START="2026-12-19T19:00:00+05:30";
+var REG_URL="https://script.google.com/macros/s/AKfycbwHRoNJvze4aw58eSPNWOESX4zSSdb7tGB0yCTsvfacJBnzVDRTogvcdeXZuCsBihqmRA/exec";
+var WHATSAPP_GROUP="https://chat.whatsapp.com/Kykp3jUzBb39gLVoBV9ygK";
+/* ================================================================================ */
+(function(){
+  var $=function(s){return document.querySelector(s)}, cur={video:"",offer:false};
+  $("#yr").textContent=new Date().getFullYear();
+  $("#wa").href=WHATSAPP_GROUP;
+  try{var me=JSON.parse(localStorage.getItem("fpl_mc_me")||"null");if(me){$("#qn").value=me.name||"";$("#qe").value=me.email||"";}}catch(e){}
+  var start=new Date(EVENT_START).getTime();
+  function tick(){
+    var d=Math.max(0,start-Date.now()), h=Math.floor(d/3600000), m=Math.floor(d%3600000/60000), s=Math.floor(d%60000/1000);
+    $("#h").textContent=h; $("#m").textContent=m; $("#s").textContent=s;
+    if(d===0 && !cur.video){$("#waitT").textContent="We're starting in a moment";$("#waitP").textContent="The class will appear here by itself. Please stay on this page.";$("#cd").style.display="none";}
+  }
+  tick(); setInterval(tick,1000);
+  function vid(v){ var m=String(v||"").match(/(?:v=|youtu\.be\/|live\/|embed\/)([A-Za-z0-9_-]{11})/); return m?m[1]:(/^[A-Za-z0-9_-]{11}$/.test(v)?v:""); }
+  function apply(c){
+    var id=vid(c.video);
+    if(id && id!==cur.video){
+      cur.video=id; var p=$("#player"); p.classList.add("on");
+      p.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Future Proof Model Masterclass live"></iframe>';
+      $("#livebadge").style.display="inline-block";
+    }
+    if(c.offer && c.offerUrl){ $("#offer").style.display="block"; $("#offerBtn").href=c.offerUrl;
+      if(c.offerTitle) $("#offerT").textContent=c.offerTitle; if(c.offerText) $("#offerP").textContent=c.offerText; if(c.offerButton) $("#offerBtn").textContent=c.offerButton;
+    } else $("#offer").style.display="none";
+  }
+  function poll(){ fetch("live.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(apply).catch(function(){}); }
+  poll(); setInterval(poll,30000);
+  $("#qf").addEventListener("submit",function(e){
+    e.preventDefault(); var f=new FormData(this), msg=$("#qmsg");
+    if(f.get("company")) return;
+    var q=String(f.get("q")||"").trim(); if(q.length<3){msg.textContent="Please type your question.";return;}
+    var body=new URLSearchParams({kind:"question",name:String(f.get("name")||"").trim(),email:String(f.get("email")||"").trim(),q:q,page:"live"});
+    $("#qb").disabled=true; msg.textContent="Sending…";
+    fetch(REG_URL,{method:"POST",mode:"no-cors",body:body}).then(function(){
+      msg.style.color="#7fd6a4"; msg.textContent="Sent to Omjai. Thank you!"; $("#qq").value="";
+    }).catch(function(){ msg.style.color="#ff9b8f"; msg.textContent="Couldn't send. Please try again, or ask in the WhatsApp group."; })
+    .finally(function(){ setTimeout(function(){$("#qb").disabled=false;},4000); });
+  });
+})();
+</script>
+</body>
+</html>

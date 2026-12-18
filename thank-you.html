@@ -39,11 +39,11 @@ h1,h2,h3,h4,.btn,.stat b,.stat strong,.num,.cd b,.cd span{font-family:Manrope,"S
   <div class="top"><img src="fpl-emblem.png" alt="FPL emblem"></div>
   <div class="ok">✓</div>
   <h1><span id="hi">You're in!</span><br>Your free seat is saved.</h1>
-  <div class="when" id="when">Saturday, 19 December · 7:00 PM IST · Zoom</div>
+  <div class="when" id="when">Saturday, 19 December · 7:00 PM IST · Online</div>
 
   <div class="card">
     <h2>Step 1 · Join the WhatsApp group now</h2>
-    <p>This is where the Zoom link, reminders and the class worksheet arrive. It's the one step people who show up never skip.</p>
+    <p>This is where the class link, reminders and the class worksheet arrive. It's the one step people who show up never skip.</p>
     <ul>
       <li>The joining link, 15 minutes before we start</li>
       <li>The Golden Ticket Number worksheet for the live exercise</li>
@@ -85,9 +85,9 @@ var VIDEO_EMBED="";    // e.g. https://www.youtube.com/embed/XXXX
   if(p.get("preview")) $("#pv").hidden=false;
   var n=(p.get("n")||"").replace(/[<>&"]/g,"").slice(0,30); if(n) $("#hi").textContent="You're in, "+n+"!";
   var s=new Date(EVENT.start), e=new Date(s.getTime()+EVENT.minutes*60000);
-  $("#when").textContent=s.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",timeZone:"Asia/Kolkata"})+" · "+s.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit",timeZone:"Asia/Kolkata"}).toUpperCase()+" IST · Zoom";
+  $("#when").textContent=s.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",timeZone:"Asia/Kolkata"})+" · "+s.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit",timeZone:"Asia/Kolkata"}).toUpperCase()+" IST · Online";
   var f=function(d){return d.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"")};
-  $("#cal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(EVENT.title)+"&dates="+f(s)+"/"+f(e)+"&details="+encodeURIComponent("Free live masterclass with Omjai Venkat. The Zoom link comes by email and in the WhatsApp group.");
+  $("#cal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(EVENT.title)+"&dates="+f(s)+"/"+f(e)+"&details="+encodeURIComponent("Free live masterclass with Omjai Venkat. Join at https://futureproofmodel.com/live.html. The link also comes by email and in the WhatsApp group.");
   if(WHATSAPP_GROUP) $("#wa").href=WHATSAPP_GROUP; else {$("#wa").setAttribute("aria-disabled","true");$("#wa").textContent="WhatsApp group link coming soon";}
   if(VIDEO_EMBED) $("#vid").innerHTML='<iframe src="'+VIDEO_EMBED+'" allowfullscreen title="Get ready"></iframe>';
   $("#yr").textContent=new Date().getFullYear();
