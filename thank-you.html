@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You're in · Future Proof Model Masterclass</title><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="fpl-emblem-128.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="robots" content="noindex">
+
+<style>
+:root{--navy:#0e2240;--deep:#0a1830;--gold:#d9b65c;--gold2:#f0d48a;--cream:#f8f5ed;--ink:#e6ecf4;--mute:#a9b8cc;--wa:#25d366}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 "Segoe UI",system-ui,sans-serif;background:linear-gradient(180deg,var(--navy),var(--deep));color:var(--ink);min-height:100vh}
+.wrap{max-width:720px;margin:0 auto;padding:34px 20px 50px;text-align:center}
+.top img{width:56px;height:56px;border-radius:50%;background:var(--cream);padding:4px;border:2px solid var(--gold)}
+.ok{display:inline-flex;width:64px;height:64px;border-radius:50%;background:#2fa36b;color:#fff;font-size:34px;align-items:center;justify-content:center;margin:18px 0 6px}
+h1{color:#fff;font-size:32px;line-height:1.2;margin:6px 0 10px}
+h1 span{color:var(--gold2)}
+.when{display:inline-block;border:1px solid var(--gold);border-radius:10px;padding:8px 16px;color:var(--gold2);font-weight:700;margin:6px 0 20px}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(217,182,92,.35);border-radius:16px;padding:22px;margin:18px 0;text-align:left}
+.card h2{margin:0 0 8px;color:#fff;font-size:20px}
+.wa{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--wa);color:#0b2e17;font-weight:800;font-size:18px;border-radius:12px;padding:16px;text-decoration:none;margin-top:12px}
+.wa[aria-disabled="true"]{opacity:.55;pointer-events:none}
+ul{margin:8px 0 0;padding-left:20px}
+.video{aspect-ratio:16/9;border-radius:12px;background:#07122a;border:1px dashed rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:14px;overflow:hidden}
+.video iframe{width:100%;height:100%;border:0}
+.steps li{margin:6px 0}
+.cal{display:inline-block;margin-top:10px;color:var(--gold2);font-weight:700;text-decoration:none;border:1px solid var(--gold);border-radius:10px;padding:9px 14px}
+footer{color:var(--mute);font-size:13px;margin-top:26px}
+footer a{color:var(--gold2);text-decoration:none;margin:0 6px}
+.preview{background:#7a5a00;color:#fff;text-align:center;font-size:12.5px;padding:5px}
+</style>
+</head>
+<body>
+<div id="pv" class="preview" hidden>PREVIEW · nothing was sent; in the live page your details are saved and the confirmation email goes out</div>
+<div class="wrap">
+  <div class="top"><img src="fpl-emblem.png" alt="FPL emblem"></div>
+  <div class="ok">✓</div>
+  <h1><span id="hi">You're in!</span><br>Your free seat is saved.</h1>
+  <div class="when" id="when">Saturday, 19 December · 7:00 PM IST · Zoom</div>
+
+  <div class="card">
+    <h2>Step 1 · Join the WhatsApp group now</h2>
+    <p>This is where the Zoom link, reminders and the class worksheet arrive. It's the one step people who show up never skip.</p>
+    <ul>
+      <li>The joining link, 15 minutes before we start</li>
+      <li>The Golden Ticket Number worksheet for the live exercise</li>
+      <li>Announcements only, no group chatter</li>
+    </ul>
+    <a class="wa" id="wa" href="#" target="_blank" rel="noopener">Join the WhatsApp group →</a>
+  </div>
+
+  <div class="card">
+    <h2>Step 2 · Check your email</h2>
+    <p>Your confirmation is on its way from <b>connect@futureproofinglifestyle.com</b>. Not in your inbox? Check Promotions or Spam, and mark it "Not spam" so the reminders reach you.</p>
+    <a class="cal" id="cal" target="_blank" rel="noopener">+ Add to Google Calendar</a>
+  </div>
+
+  <div class="card">
+    <h2>Step 3 · Watch this short message</h2>
+    <div class="video" id="vid">A short "get ready" video from Omjai will appear here</div>
+  </div>
+
+  <div class="card">
+    <h2>Before Saturday</h2>
+    <ul class="steps">
+      <li>Keep a pen and paper ready: you'll work out your own number live</li>
+      <li>Join from a laptop if you can, a quiet place for 2 hours</li>
+      <li>Bring one question you want answered</li>
+    </ul>
+  </div>
+
+  <footer>© <span id="yr">2026</span> FPL Family Network · Omjai Venkat · <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></footer>
+</div>
+<script>
+/* ===== SETTINGS ===== */
+var EVENT={start:"2026-12-19T19:00:00+05:30",minutes:120,title:"Future Proof Model Masterclass"};
+var WHATSAPP_GROUP=""; // invite link, e.g. https://chat.whatsapp.com/XXXX
+var VIDEO_EMBED="";    // e.g. https://www.youtube.com/embed/XXXX
+/* ==================== */
+(function(){
+  var p=new URLSearchParams(location.search), $=function(s){return document.querySelector(s)};
+  if(p.get("preview")) $("#pv").hidden=false;
+  var n=(p.get("n")||"").replace(/[<>&"]/g,"").slice(0,30); if(n) $("#hi").textContent="You're in, "+n+"!";
+  var s=new Date(EVENT.start), e=new Date(s.getTime()+EVENT.minutes*60000);
+  $("#when").textContent=s.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",timeZone:"Asia/Kolkata"})+" · "+s.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit",timeZone:"Asia/Kolkata"}).toUpperCase()+" IST · Zoom";
+  var f=function(d){return d.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"")};
+  $("#cal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(EVENT.title)+"&dates="+f(s)+"/"+f(e)+"&details="+encodeURIComponent("Free live masterclass with Omjai Venkat. The Zoom link comes by email and in the WhatsApp group.");
+  if(WHATSAPP_GROUP) $("#wa").href=WHATSAPP_GROUP; else {$("#wa").setAttribute("aria-disabled","true");$("#wa").textContent="WhatsApp group link coming soon";}
+  if(VIDEO_EMBED) $("#vid").innerHTML='<iframe src="'+VIDEO_EMBED+'" allowfullscreen title="Get ready"></iframe>';
+  $("#yr").textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
