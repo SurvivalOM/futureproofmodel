@@ -67,6 +67,14 @@ footer a{color:var(--gold);text-decoration:none;margin:0 6px}
         <h2 id="offerT">Tonight's special offer</h2>
         <p id="offerP">Available only during tonight's class.</p>
         <a class="btn" id="offerBtn" href="#" target="_blank" rel="noopener">Join now →</a>
+        <form id="jf" style="display:none;margin-top:12px">
+          <input name="name" id="jn" placeholder="Your name" required autocomplete="name">
+          <input name="email" id="je" type="email" placeholder="Email" required autocomplete="email">
+          <input name="whatsapp" id="jw" type="tel" placeholder="WhatsApp number" required autocomplete="tel">
+          <input name="company" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+          <button class="btn" id="jb" type="submit">Yes, I'm in →</button>
+          <p id="jmsg" style="font-size:13px;margin:8px 0 0"></p>
+        </form>
       </div>
       <div class="card">
         <h2>Ask Omjai a question</h2>
@@ -110,11 +118,25 @@ var REG_URL="https://script.google.com/macros/s/AKfycbwHRoNJvze4aw58eSPNWOESX4zS
       $("#livebadge").style.display="inline-block";
     }
     if(c.offer && c.offerUrl){ $("#offer").style.display="block"; $("#offerBtn").href=c.offerUrl;
+      var j=(c.offerUrl==="#join"); $("#offerBtn").target=j?"_self":"_blank"; window.__join=j;
       if(c.offerTitle) $("#offerT").textContent=c.offerTitle; if(c.offerText) $("#offerP").textContent=c.offerText; if(c.offerButton) $("#offerBtn").textContent=c.offerButton;
     } else $("#offer").style.display="none";
   }
   function poll(){ fetch("live.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(apply).catch(function(){}); }
   poll(); setInterval(poll,30000);
+  $("#offerBtn").addEventListener("click",function(e){
+    if(!window.__join) return; e.preventDefault(); $("#jf").style.display="block"; this.style.display="none";
+    try{var me=JSON.parse(localStorage.getItem("fpl_mc_me")||"null");if(me){$("#jn").value=me.name||"";$("#je").value=me.email||"";$("#jw").value=me.whatsapp||"";}}catch(x){}
+  });
+  $("#jf").addEventListener("submit",function(e){
+    e.preventDefault(); var f=new FormData(this), msg=$("#jmsg"); if(f.get("company")) return;
+    var w=String(f.get("whatsapp")||"").trim(); if(w.replace(/\D/g,"").length<10){msg.textContent="Please enter your WhatsApp number with country code.";return;}
+    var body=new URLSearchParams({kind:"join",name:String(f.get("name")||"").trim(),email:String(f.get("email")||"").trim(),whatsapp:w,choice:($("#offerT").textContent||"").slice(0,120),page:"live"});
+    $("#jb").disabled=true; msg.textContent="Sending…";
+    fetch(REG_URL,{method:"POST",mode:"no-cors",body:body}).then(function(){
+      msg.style.color="#7fd6a4"; msg.textContent="You're in! Omjai's team will message you personally within 24 hours with your next step.";
+    }).catch(function(){ msg.style.color="#ff9b8f"; msg.textContent="Couldn't send. Please try again in a moment."; $("#jb").disabled=false; });
+  });
   $("#qf").addEventListener("submit",function(e){
     e.preventDefault(); var f=new FormData(this), msg=$("#qmsg");
     if(f.get("company")) return;
